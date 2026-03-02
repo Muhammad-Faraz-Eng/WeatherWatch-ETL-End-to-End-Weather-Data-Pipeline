@@ -1,0 +1,43 @@
+pipeline:
+  name: weatherwatch
+  schedule: "@hourly"
+
+source:
+  provider: openweathermap
+  endpoint: "/data/2.5/weather"
+  base_url: "https://api.openweathermap.org"
+  units: "metric"
+  timeout: 10
+  api_key: Your API Key
+  max_requests_per_run: 5
+  sleep_between_requests_sec: 1
+  cities:
+    - London
+    - New York
+    - Tokyo
+    - Paris
+    - Berlin
+    - Sydney
+    - Toronto
+    - Mumbai
+    - Dubai
+    - Singapore
+
+storage:
+  bronze_table: bronze_weather_raw
+  silver_table: silver_weather_clean
+  gold_table: gold_weather_hourly
+
+validation:
+  required_source_fields:
+    - provider
+    - endpoint
+    - base_url
+    - cities
+
+database:
+  host: postgres
+  port: 5432
+  database: weatherwatch
+  user: airflow
+  password: airflow
